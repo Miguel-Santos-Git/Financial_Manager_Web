@@ -13,18 +13,24 @@
             Register:
         </h1>
 
-        <form class="forms" action="/dashboard">
+        <form class="forms" id = "register_form" >
             <label class = "auth_label" for = "email">Enter your email: </label>
-            <input type = "email" id = "email" class = "auth_input" required>
+            <input type = "email" id = "email" class = "auth_input" required placeholder = "You will need verify later.">
 
+            <label class = "auth_label" for = "user_name">Enter your new user name: </label>
+            <input type = "text" id = "user_name" class = "auth_input" required placeholder = "Don't use your real name. At least 3 characters.">
 
             <label class = "auth_label" for = "password">Enter your password: </label>
-            <input type = "password" id = "password" class="auth_input" required>
+            <input type = "password" id = "password" class="auth_input" required placeholder = "At least 8 characters.">
 
             <label class = "auth_label" for = "c_password">Confirm your password: </label>
-            <input type = "password" id = "c_password" class="auth_input" required>
+            <input type = "password" id = "c_password" class="auth_input" required placeholder = "It must be the same as the space above.">
+            
+            <button class = "auth_buttons" id = "register_button" type = "submit">Confirm</button>
 
         </form>
     </div>
+
+    <script type="module" src="{{ url_for('static', filename='js/register.js') }}"></script>
 </body>
 </html>
