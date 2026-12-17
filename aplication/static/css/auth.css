@@ -1,0 +1,25 @@
+.forms {
+    background-color: aliceblue;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid black;
+    width: 33%;
+    margin-top: 46px;
+}
+
+.auth_label {
+    font-size: 32px;
+    margin-top: 20px;
+}
+
+.auth_input {
+    background-color: rgb(171, 186, 199);
+    border: 2px solid black;
+    border-radius: 5px;
+    font-size: 22px;
+    margin-top: 20px;
+    width: 80%;
+}

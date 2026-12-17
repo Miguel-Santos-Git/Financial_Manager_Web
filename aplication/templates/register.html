@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="father_div">
+        <h1>
+            Register:
+        </h1>
+
+        <form class="forms" action="/dashboard">
+            <label class = "auth_label" for = "email">Enter your email: </label>
+            <input type = "email" id = "email" class = "auth_input" required>
+
+
+            <label class = "auth_label" for = "password">Enter your password: </label>
+            <input type = "password" id = "password" class="auth_input" required>
+
+            <label class = "auth_label" for = "c_password">Confirm your password: </label>
+            <input type = "password" id = "c_password" class="auth_input" required>
+
+        </form>
+    </div>
+</body>
+</html>
