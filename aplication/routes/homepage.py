@@ -4,5 +4,4 @@ home_bp = Blueprint("Home", __name__)
 
 @home_bp.route("/")
 def homepage():
-
     return render_template("homepage.html")
