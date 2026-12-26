@@ -10,21 +10,13 @@ def submit():
     user_name = data.get("user_name")
     email = data.get("email")
 
-    if len(password) < 8:
-        return "The password must be at least 8 characters long.";
-
-    if len(user_name) < 3:
-        return "The user name must be at least 3 characters long."
+    if len(password) < 8 or len(user_name) < 3:
+        return {"success": False, "redirect": url_for("Register.register")}, 442
 
     check = check_user(data)
 
-    if not check["username_available"]:
-        return "ERROR: 409"
-    if not check["email_available"]:
-        return "ERROR: 409"
+    if not check["username_available"] or not check["email_available"]:
+        return {"success": False, "redirect": url_for("Homepage.homepage")}, 409
 
     create_user(email, user_name, password)
-    return {
-    "success": True,
-    "redirect": url_for("Dashboard.dashboard")
-    }, 201
+    return {"success": True, "redirect": url_for("Dashboard.dashboard")}, 201

@@ -24,30 +24,30 @@ form.addEventListener("submit", async (event) => {
         return;
     };
 
-    const response = await fetch("/register/check", {method: "POST",headers: {"Content-Type": "application/json"},
+    const response = await fetch("/check_user", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
             user_name: user_name,
             email: email
         }),
-    });
+    }); // return a object with if avaliable user name and email, if passport is correct too
 
     const data = await response.json();
     
-    if (!data.username_available){
-        create_pop_up("Username Error!", "The username is already in use.")
-        return;
-    }
-
     if (!data.email_available){
-        create_pop_up("Email Error!", "The email is already in use.")
+        create_pop_up("Email Error!", "The email is already in use.");
         return;
-    }
+    };
+
+    if (!data.username_available){
+        create_pop_up("Username Error!", "The username is already in use.");
+        return;
+    };
 
     const submit_response = await fetch("/register/submit", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
             user_name: user_name,
             email: email,
