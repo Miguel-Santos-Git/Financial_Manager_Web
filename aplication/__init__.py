@@ -1,10 +1,12 @@
+import json
 from flask import Flask
 from aplication.database.connection import engine, Base
 from aplication.database import models
 
 def create_app():
-
     app = Flask(__name__)
+    with open("secret_key.json", "r", encoding="utf-8") as file:
+        app.secret_key = json.load(file)["s"]
 
     Base.metadata.create_all(engine)
 

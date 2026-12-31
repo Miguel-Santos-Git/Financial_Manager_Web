@@ -38,6 +38,6 @@ form.addEventListener("submit", async (event) => {
     if (submit_response.ok && submit_data.success) {
         window.location.href = submit_data.redirect;
     } else {
-        create_pop_up("Registration Error!", submit_data.message || "Something went wrong.");
+        create_pop_up("Registration Error!", submit_data.message || "Some information it's wrong, try check your password.");
     }
 })
